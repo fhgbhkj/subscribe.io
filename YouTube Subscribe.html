@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নটিক: ক্যারেট উপার্জন করুন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles & Variables */
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #00b894;
+            --danger-color: #ff0000;
+            --like-color: #3b5998;
+            --background-light: #f0f2f5;
+            --card-background-light: #ffffff;
+            --text-dark-light: #2c3e50;
+            --text-light-light: #6c757d;
+            --border-color-light: #e9ecef;
+            --box-shadow-light: 0 8px 30px rgba(0, 0, 0, 0.1);
+
+            /* Dark Theme Variables */
+            --background-dark: #1a1a1a;
+            --card-background-dark: #2c2c2c;
+            --text-dark-dark: #f0f0f0;
+            --text-light-dark: #b0b0b0;
+            --border-color-dark: #444;
+            --box-shadow-dark: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+            /* Bengali Color Animation Variables */
+            --color1: #ff007f; /* Pink */
+            --color2: #33aaff; /* Sky Blue */
+            --color3: #7cff00; /* Lime Green */
+            --color4: #ffbf00; /* Gold */
+            --color5: #d400ff; /* Purple */
+            --color6: #ff4500; /* OrangeRed */
+        }
+
+        /* Bengali Text Color Change Animation */
+        @keyframes bangla-color-change {
+            0% { color: var(--color1); }
+            16.6% { color: var(--color2); }
+            33.2% { color: var(--color3); }
+            49.8% { color: var(--color4); }
+            66.4% { color: var(--color5); }
+            83% { color: var(--color6); }
+            100% { color: var(--color1); }
+        }
+        
+        .animated-bangla-text {
+            animation: bangla-color-change 8s infinite alternate;
+        }
+
+        /* Glowing Effect for Headers */
+        @keyframes glowing-header {
+            0% { text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color), 0 0 15px var(--primary-color); }
+            100% { text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 30px var(--primary-color); }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark-light);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: var(--background-dark);
+            color: var(--text-dark-dark);
+        }
+        .dark-mode .container, .dark-mode .section, .dark-mode .dashboard-card, .dark-mode .task-item {
+            background-color: var(--card-background-dark);
+            box-shadow: var(--box-shadow-dark);
+            color: var(--text-dark-dark);
+        }
+        .dark-mode header h1, .dark-mode header p, .dark-mode h2, .dark-mode h3 {
+            color: var(--text-dark-dark);
+        }
+        .dark-mode .task-item p, .dark-mode .create-task-form p, .dark-mode .progress-text {
+            color: var(--text-light-dark);
+        }
+        .dark-mode .create-task-form input, .dark-mode .create-task-form select {
+            background-color: #383838;
+            color: var(--text-dark-dark);
+            border-color: var(--border-color-dark);
+        }
+        .dark-mode .section h2 {
+            border-bottom-color: var(--border-color-dark);
+        }
+        .dark-mode .animated-bangla-text {
+            animation-play-state: running; /* Ensure animation runs in dark mode */
+        }
+        .dark-mode .dashboard-card.balance, .dark-mode .dashboard-card.completed-tasks {
+            background: linear-gradient(145deg, var(--card-background-dark), #3a3a3a);
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: var(--background-light);
+            border-radius: 20px;
+            transition: background-color 0.4s ease;
+        }
+        header {
+            background: linear-gradient(135deg, #0056b3, #007bff);
+            padding: 40px;
+            border-radius: 15px;
+            color: #fff;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 30px rgba(0, 123, 255, 0.3);
+            text-align: left;
+            position: relative;
+            animation: glowing-header 2s infinite alternate;
+        }
+        header h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .theme-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+        .theme-switcher:hover {
+            transform: scale(1.2) rotate(30deg);
+        }
+        .theme-switcher i {
+            color: #fff;
+            transition: color 0.3s ease;
+        }
+        .dark-mode .theme-switcher i {
+            color: #ffcc00;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .dashboard-card {
+            background: linear-gradient(145deg, var(--card-background-light), #f8f9fa);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow-light);
+            text-align: left;
+            border-left: 6px solid;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease, background 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border-image-slice: 1;
+            border-image-source: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+        }
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        .dashboard-card.balance { border-image-source: linear-gradient(to right, #00b894, #2ed573); }
+        .dashboard-card.completed-tasks { border-image-source: linear-gradient(to right, #007bff, #4d94ff); }
+        .dashboard-card h3 {
+            font-size: 1.3rem;
+            margin-top: 0;
+            color: var(--text-light-light);
+            transition: color 0.4s ease;
+        }
+        .dark-mode .dashboard-card h3 { color: var(--text-light-dark); }
+        .dashboard-card p {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-dark-light);
+            transition: color 0.4s ease;
+        }
+        .dashboard-card p.carats { color: var(--secondary-color); }
+        .dark-mode .dashboard-card p { color: var(--text-dark-dark); }
+
+        .section {
+            background: var(--card-background-light);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow-light);
+            text-align: left;
+            transition: background-color 0.4s ease;
+        }
+        .section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-dark-light);
+            border-bottom: 2px solid var(--border-color-light);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            transition: color 0.4s ease, border-bottom-color 0.4s ease;
+        }
+        .task-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+        }
+        .task-item {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+        .task-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+        .dark-mode .task-item {
+            background-color: #252525;
+            color: var(--text-dark-dark);
+        }
+        .task-item.subscribe { border-left-color: var(--danger-color); }
+        .task-item.watch { border-left-color: var(--secondary-color); }
+        .task-item.like { border-left-color: var(--like-color); }
+
+        .task-item h3 {
+            margin-top: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+        .task-item h3 i {
+            margin-right: 12px;
+            font-size: 1.4em;
+        }
+        .task-item p {
+            margin: 10px 0;
+            color: var(--text-light-light);
+            font-size: 1em;
+        }
+        .dark-mode .task-item p { color: var(--text-light-dark); }
+        .task-item strong {
+            color: var(--secondary-color);
+            font-weight: 700;
+            transition: color 0.4s ease;
+        }
+        .dark-mode .task-item strong { color: var(--secondary-color); }
+        .progress-bar-container {
+            background-color: var(--border-color-light);
+            border-radius: 8px;
+            height: 10px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .dark-mode .progress-bar-container { background-color: var(--border-color-dark); }
+        .progress-bar {
+            height: 100%;
+            border-radius: 8px;
+            background-image: linear-gradient(to right, #66bb6a, #43a047);
+            transition: width 0.6s ease-in-out;
+        }
+        .progress-text {
+            font-size: 0.9em;
+            color: var(--text-light-light);
+            text-align: right;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .dark-mode .progress-text { color: var(--text-light-dark); }
+        .action-button {
+            width: 100%;
+            padding: 14px;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        .action-button.like { background: linear-gradient(135deg, #3b5998, #5b79bb); }
+        .action-button.like:hover { background: linear-gradient(135deg, #2d4373, #4a68a5); }
+        .action-button.subscribe { background: linear-gradient(135deg, #ff0000, #e60000); }
+        .action-button.subscribe:hover { background: linear-gradient(135deg, #cc0000, #b30000); }
+        .action-button.watch { background: linear-gradient(135deg, #00b894, #00d3a5); }
+        .action-button.watch:hover { background: linear-gradient(135deg, #009677, #00b08c); }
+        .action-button:disabled {
+            background: #ccc !important;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .create-task-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            grid-column: span 1;
+        }
+        .form-group.half-width {
+            grid-column: span 1;
+        }
+        .create-task-form p {
+            font-size: 1.1em;
+            margin: 5px 0;
+            font-weight: 500;
+        }
+        .create-task-form input, .create-task-form select {
+            width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+            font-size: 1em;
+            border-radius: 10px;
+            border: 1px solid var(--border-color-light);
+            background-color: var(--card-background-light);
+            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .create-task-form input:focus, .create-task-form select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+            outline: none;
+        }
+        .create-task-form button {
+            background: linear-gradient(135deg, var(--primary-color), #00aaff);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 700;
+            grid-column: span 1;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        .create-task-form button:hover {
+            background: linear-gradient(135deg, #0056b3, #007bff);
+            transform: translateY(-3px);
+        }
+
+        .alert-message {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            padding: 18px 30px;
+            border-radius: 12px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-30px);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        .alert-message i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: #ffcc00;
+        }
+        .alert-message.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* New Styles for Verification buttons */
+        .verification-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .verification-buttons .action-button {
+            margin-top: 0;
+        }
+
+        .verify-button {
+            background: linear-gradient(135deg, var(--secondary-color), #2ed573);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 184, 148, 0.2);
+        }
+        .verify-button:hover {
+            background: linear-gradient(135deg, #009677, #1abc9c);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 184, 148, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            header p { font-size: 1rem; }
+            .create-task-form { grid-template-columns: 1fr; }
+            .form-group, .form-group.half-width { grid-column: span 1; }
+            .container { padding: 10px; }
+            .dashboard-card p { font-size: 2.5rem; }
+            .task-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="theme-switcher" onclick="toggleDarkMode()">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </div>
+            <h1 class="animated-bangla-text">নটিক</h1>
+            <p class="animated-bangla-text">লাইক, সাবস্ক্রাইব ও ভিডিও দেখে ক্যারেট উপার্জন করুন</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="dashboard-card balance">
+                <h3><i class="fa-solid fa-gem"></i> আপনার মোট ক্যারেট</h3>
+                <p id="carat-balance" class="carats">0</p>
+            </div>
+            <div class="dashboard-card completed-tasks">
+                <h3><i class="fa-solid fa-check-circle"></i> মোট সম্পন্ন টাস্ক</h3>
+                <p id="completed-tasks-count">0</p>
+            </div>
+        </div>
+
+        <div class="section" id="subscribe-tasks-section">
+            <h2 class="animated-bangla-text"><i class="fa-brands fa-youtube"></i> সাবস্ক্রাইব টাস্ক</h2>
+            <div class="task-list" id="subscribe-task-list"></div>
+        </div>
+        
+        <div class="section" id="watch-tasks-section">
+            <h2 class="animated-bangla-text"><i class="fa-solid fa-video"></i> ভিডিও দেখার টাস্ক</h2>
+            <div class="task-list" id="watch-task-list"></div>
+        </div>
+
+        <div class="section" id="like-tasks-section">
+            <h2 class="animated-bangla-text"><i class="fa-solid fa-thumbs-up"></i> লাইক টাস্ক</h2>
+            <div class="task-list" id="like-task-list"></div>
+        </div>
+
+        <div class="section">
+            <h2 class="animated-bangla-text">নতুন টাস্ক তৈরি করুন</h2>
+            <p>লাইক টাস্ক: প্রতিটি লাইকের জন্য <span style="color:#3b5998; font-weight:600;">২০০ ক্যারেট</span> প্রয়োজন।</p>
+            <p>সাবস্ক্রাইব টাস্ক: প্রতিটি সাবস্ক্রাইবারের জন্য <span style="color:#ff0000; font-weight:600;">২৫০ ক্যারেট</span> প্রয়োজন।</p>
+            <p>ভিডিও দেখার টাস্ক: প্রতিটি ভিউ-এর জন্য <span style="color:#00b894; font-weight:600;">১০০ ক্যারেট</span> প্রয়োজন।</p>
+            <form id="create-task-form">
+                <div class="create-task-form">
+                    <div class="form-group half-width">
+                        <select id="task-type" name="task-type" required>
+                            <option value="" disabled selected>টাস্কের ধরন নির্বাচন করুন</option>
+                            <option value="like">লাইক টাস্ক</option>
+                            <option value="subscribe">সাবস্ক্রাইব টাস্ক</option>
+                            <option value="watch">ভিডিও দেখার টাস্ক</option>
+                        </select>
+                    </div>
+                    <div class="form-group half-width">
+                        <input type="number" id="count-needed" name="count-needed" placeholder="কতজন লাইক/সাবস্ক্রাইবার/ভিউজ প্রয়োজন?" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="content-link" name="content-link" placeholder="এখানে আপনার ইউটিউব লিঙ্ক দিন" required>
+                    </div>
+                    <button type="submit">টাস্ক তৈরি করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="alert-box" class="alert-message"></div>
+
+    <script>
+        // DOM Elements
+        const caratBalanceElement = document.getElementById('carat-balance');
+        const completedTasksCountElement = document.getElementById('completed-tasks-count');
+        const subscribeTaskList = document.getElementById('subscribe-task-list');
+        const watchTaskList = document.getElementById('watch-task-list');
+        const likeTaskList = document.getElementById('like-task-list');
+        const createTaskForm = document.getElementById('create-task-form');
+        const taskTypeInput = document.getElementById('task-type');
+        const contentLinkInput = document.getElementById('content-link');
+        const countNeededInput = document.getElementById('count-needed');
+        const alertBox = document.getElementById('alert-box');
+        const themeIcon = document.getElementById('theme-icon');
+
+        // Configuration
+        const INITIAL_BONUS = 5000;
+        const COST = {
+            like: 200,
+            subscribe: 250,
+            watch: 100
+        };
+        const REWARD = {
+            like: 200,
+            subscribe: 250,
+            watch: 100
+        };
+        const WATCH_TIME_SECONDS = 60;
+
+        let currentCarats = 0;
+        let tasks = [];
+        let completedTaskCount = 0;
+        let timerInterval = null;
+
+        // Utility Functions
+        function saveToLocalStorage() {
+            localStorage.setItem('caratBalance', currentCarats);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            localStorage.setItem('completedTasksCount', completedTaskCount);
+        }
+
+        function showNotification(message) {
+            alertBox.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+            alertBox.classList.add('show');
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 4000);
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            if (isDarkMode) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function checkTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        // Initialize App
+        window.onload = function() {
+            checkTheme();
+            const savedCarats = localStorage.getItem('caratBalance');
+            const savedTasks = localStorage.getItem('tasks');
+            const savedCompletedCount = localStorage.getItem('completedTasksCount');
+
+            if (savedCarats) {
+                currentCarats = parseInt(savedCarats);
+            } else {
+                currentCarats = INITIAL_BONUS;
+                showNotification(`অভিনন্দন! আপনি ${INITIAL_BONUS} ক্যারেট বোনাস পেয়েছেন!`);
+            }
+
+            if (savedTasks) {
+                tasks = JSON.parse(savedTasks);
+            }
+
+            if (savedCompletedCount) {
+                completedTaskCount = parseInt(savedCompletedCount);
+            }
+
+            updateUI();
+        };
+
+        // UI Update Logic
+        function updateUI() {
+            caratBalanceElement.innerText = currentCarats;
+            completedTasksCountElement.innerText = completedTaskCount;
+            renderTasks();
+        }
+
+        function renderTasks() {
+            subscribeTaskList.innerHTML = '';
+            watchTaskList.innerHTML = '';
+            likeTaskList.innerHTML = '';
+
+            tasks.forEach(task => {
+                const remainingCount = task.countNeeded - task.countCompleted;
+                const progressPercentage = (task.countCompleted / task.countNeeded) * 100;
+                
+                if (remainingCount > 0) {
+                    const taskItem = document.createElement('div');
+                    taskItem.className = `task-item ${task.type}`;
+                    let taskTitle = "";
+                    let taskDescription = "";
+                    let buttonText = "";
+                    let iconClass = "";
+
+                    if (task.type === 'subscribe') {
+                        taskTitle = "সাবস্ক্রাইব টাস্ক";
+                        taskDescription = "এই চ্যানেলটি সাবস্ক্রাইব করে ক্যারেট উপার্জন করুন!";
+                        buttonText = "সাবস্ক্রাইব করুন";
+                        iconClass = "fa-brands fa-youtube";
+                    } else if (task.type === 'watch') {
+                        taskTitle = "ভিডিও দেখার টাস্ক";
+                        taskDescription = "এই ভিডিওটি দেখে ক্যারেট উপার্জন করুন!";
+                        buttonText = "ভিডিও দেখুন";
+                        iconClass = "fa-solid fa-video";
+                    } else if (task.type === 'like') {
+                        taskTitle = "লাইক টাস্ক";
+                        taskDescription = "এই ভিডিওতে লাইক দিয়ে ক্যারেট উপার্জন করুন!";
+                        buttonText = "লাইক দিন";
+                        iconClass = "fa-solid fa-thumbs-up";
+                    }
+
+                    taskItem.innerHTML = `
+                        <h3><i class="${iconClass}"></i> ${taskTitle}</h3>
+                        <p>${taskDescription}</p>
+                        <p>প্রাপ্ত ক্যারেট: <strong>${task.reward}</strong></p>
+                        <p>প্রয়োজন: <strong>${remainingCount}</strong></p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: ${progressPercentage}%;"></div>
+                        </div>
+                        <div class="progress-text">${task.countCompleted}/${task.countNeeded} সম্পন্ন হয়েছে</div>
+                        <button class="action-button ${task.type}" onclick="startVerification(${task.id}, '${task.contentLink}', '${task.type}', this)">${buttonText}</button>
+                    `;
+
+                    if (task.type === 'subscribe') {
+                        subscribeTaskList.appendChild(taskItem);
+                    } else if (task.type === 'watch') {
+                        watchTaskList.appendChild(taskItem);
+                    } else if (task.type === 'like') {
+                        likeTaskList.appendChild(taskItem);
+                    }
+                }
+            });
+        }
+
+        // Task Creation Logic
+        createTaskForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const taskType = taskTypeInput.value;
+            const contentLink = contentLinkInput.value;
+            const countNeeded = parseInt(countNeededInput.value);
+
+            if (!taskType || !contentLink || !countNeeded) {
+                showNotification("সবগুলো ফিল্ড পূরণ করুন!");
+                return;
+            }
+            if (countNeeded <= 0) {
+                showNotification("সংখ্যা অবশ্যই ১ বা তার বেশি হতে হবে।");
+                return;
+            }
+
+            const totalCost = countNeeded * COST[taskType];
+
+            if (currentCarats >= totalCost) {
+                currentCarats -= totalCost; 
+                const taskId = Date.now();
+                const task = {
+                    id: taskId,
+                    type: taskType,
+                    contentLink: contentLink,
+                    countNeeded: countNeeded,
+                    countCompleted: 0,
+                    reward: REWARD[taskType]
+                };
+
+                tasks.push(task);
+                saveToLocalStorage();
+                updateUI();
+
+                contentLinkInput.value = '';
+                countNeededInput.value = '';
+                showNotification(`নতুন টাস্ক তৈরি হয়েছে! ${totalCost} ক্যারেট কেটে নেওয়া হয়েছে।`);
+            } else {
+                showNotification(`টাস্ক তৈরি করতে আপনার ${totalCost} ক্যারেট প্রয়োজন। আপনার কাছে যথেষ্ট ক্যারেট নেই।`);
+            }
+        });
+
+        // Task Verification Logic
+        function startVerification(taskId, contentLink, taskType, buttonElement) {
+            const originalButtonText = buttonElement.innerText;
+            buttonElement.innerText = "নতুন ট্যাবে খুলছে...";
+            buttonElement.disabled = true;
+
+            window.open(contentLink, '_blank');
+
+            setTimeout(() => {
+                const parentDiv = buttonElement.parentElement;
+                parentDiv.removeChild(buttonElement);
+
+                const verificationContainer = document.createElement('div');
+                verificationContainer.className = 'verification-buttons';
+
+                const verifyButton = document.createElement('button');
+                verifyButton.className = `action-button verify-button`;
+                verifyButton.innerText = "যাচাই করুন";
+                verifyButton.onclick = function() {
+                    completeTaskLogic(taskId);
+                    parentDiv.removeChild(verificationContainer);
+                    parentDiv.appendChild(buttonElement);
+                    buttonElement.innerText = originalButtonText;
+                    buttonElement.disabled = false;
+                };
+
+                const cancelButton = document.createElement('button');
+                cancelButton.className = 'action-button';
+                cancelButton.style.background = '#e74c3c';
+                cancelButton.innerText = "বাতিল করুন";
+                cancelButton.onclick = function() {
+                    parentDiv.removeChild(verificationContainer);
+                    parentDiv.appendChild(buttonElement);
+                    buttonElement.innerText = originalButtonText;
+                    buttonElement.disabled = false;
+                    showNotification("আপনি টাস্কটি বাতিল করেছেন।");
+                };
+
+                verificationContainer.appendChild(verifyButton);
+                verificationContainer.appendChild(cancelButton);
+                parentDiv.appendChild(verificationContainer);
+                showNotification("কাজটি সম্পন্ন করার পর 'যাচাই করুন' বোতামে ক্লিক করুন।");
+
+            }, 1000);
+        }
+
+        function completeTaskLogic(taskId) {
+            const taskIndex = tasks.findIndex(task => task.id === taskId);
+            if (taskIndex !== -1) {
+                const task = tasks[taskIndex];
+                if (task.countCompleted < task.countNeeded) {
+                    currentCarats += task.reward;
+                    task.countCompleted++;
+                    completedTaskCount++;
+
+                    saveToLocalStorage();
+                    updateUI();
+                    
+                    if (task.countCompleted === task.countNeeded) {
+                         showNotification(`অভিনন্দন! "${task.type}" টাস্কটি সম্পন্ন হয়েছে!`);
+                    } else {
+                        showNotification(`অভিনন্দন! আপনি ${task.reward} ক্যারেট পেয়েছেন!`);
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
